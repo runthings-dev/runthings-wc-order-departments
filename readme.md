@@ -280,6 +280,10 @@ Existing orders will not be automatically assigned to departments. Only new orde
 
 ## Changelog
 
+### 1.1.3 - 30th November 2026
+
+- Update WordPress tested-up-to metadata to 7.2.
+
 ### 1.1.2 - 16th November 2026
 
 - Update WordPress tested-up-to metadata to 7.1.

@@ -4,11 +4,11 @@
  * Plugin Name: Order Departments for WooCommerce
  * Plugin URI: https://runthings.dev/wordpress-plugins/runthings-wc-order-departments/
  * Description: Split WooCommerce orders by departments, with AutomateWoo support
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: runthingsdev
  * Author URI: https://runthings.dev/
  * Requires at least: 6.3
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 8.2
@@ -40,7 +40,7 @@ if (!defined('WPINC')) {
     die;
 }
 
-define('RUNTHINGS_WC_ORDER_DEPARTMENTS_VERSION', '1.1.2');
+define('RUNTHINGS_WC_ORDER_DEPARTMENTS_VERSION', '1.1.3');
 define('RUNTHINGS_WC_ORDER_DEPARTMENTS_URL', plugin_dir_url(__FILE__));
 define('RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR', plugin_dir_path(__FILE__));
 
