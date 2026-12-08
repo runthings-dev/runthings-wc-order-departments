@@ -1,0 +1,37 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/admin.php?page=wc-orders",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "woocommerce_custom_orders_table_enabled": "yes"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "runthings-wc-order-departments"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n$department_products = [\n    'Homewares' => ['Enamel mug', '12.00'],\n    'Coffee'    => ['Coffee beans', '8.00'],\n];\n\n$products = [];\n\nforeach ($department_products as $department_name => [$product_name, $price]) {\n    $department = wp_insert_term($department_name, 'order_department');\n    if (is_wp_error($department)) {\n        throw new RuntimeException($department->get_error_message());\n    }\n\n    $product = new WC_Product_Simple();\n    $product->set_name($product_name);\n    $product->set_regular_price($price);\n    $product->set_status('publish');\n    $product->save();\n\n    update_term_meta(\n        $department['term_id'],\n        'runthings_wc_od_selected_products',\n        [$product->get_id()]\n    );\n\n    $products[$department_name] = $product;\n}\n\n$sample_orders = [\n    ['Alex', 'Taylor', ['Homewares']],\n    ['Sam', 'Parker', ['Coffee']],\n    ['Jamie', 'Morgan', ['Homewares', 'Coffee']],\n];\n\nforeach ($sample_orders as [$first_name, $last_name, $departments]) {\n    $order = wc_create_order(['created_via' => 'admin']);\n    if (is_wp_error($order)) {\n        throw new RuntimeException($order->get_error_message());\n    }\n\n    $order->set_billing_first_name($first_name);\n    $order->set_billing_last_name($last_name);\n\n    foreach ($departments as $department_name) {\n        $order->add_product($products[$department_name], 1);\n    }\n\n    $order->calculate_totals();\n\n    // Assign departments through the same hook used when order items are saved in admin.\n    do_action('woocommerce_saved_order_items', $order->get_id(), []);\n}\n"
+    }
+  ]
+}
