@@ -166,7 +166,7 @@ add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids
     $email_ids[] = 'custom_admin_notification';
 
     // Remove an email ID if you don't want it modified
-    $key = array_search('backorder', $email_ids);
+    $key = array_search('failed_order', $email_ids);
     if ($key !== false) {
         unset($email_ids[$key]);
     }
@@ -175,7 +175,7 @@ add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids
 });
 ```
 
-**Default admin email IDs**: `new_order`, `cancelled_order`, `failed_order`, `backorder`
+**Default admin order email IDs**: `new_order`, `cancelled_order`, `failed_order`
 
 ### Use Cases for Email Filters
 

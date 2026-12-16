@@ -132,9 +132,9 @@ Customize which customer-facing email IDs have their reply-to headers modified b
 
 Customize which admin-facing email IDs have their recipients modified to use department emails.
 
-`add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids) { // Add custom admin email ID $email_ids[] = 'custom_admin_notification'; // Remove an email ID if you don't want it modified $key = array_search('backorder', $email_ids); if ($key !== false) { unset($email_ids[$key]); } return $email_ids; });`
+`add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids) { // Add custom admin email ID $email_ids[] = 'custom_admin_notification'; // Remove an email ID if you don't want it modified $key = array_search('failed_order', $email_ids); if ($key !== false) { unset($email_ids[$key]); } return $email_ids; });`
 
-**Default admin email IDs**: `new_order`, `cancelled_order`, `failed_order`, `backorder`
+**Default admin order email IDs**: `new_order`, `cancelled_order`, `failed_order`
 
 = Use Cases for Email Filters =
 
