@@ -204,11 +204,15 @@ add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids
 
 ### Email Routing
 
-The plugin provides two types of email routing:
-
 #### Admin Email Routing
 
-**Admin emails** (new order notifications, etc.) are automatically routed to department email addresses when departments are assigned to orders.
+New, cancelled and failed order notifications are routed to the email addresses of departments that match the order's products.
+
+#### Stock Email Routing
+
+Under **Settings > Order Departments > Stock Email Routing**, choose whether to route low stock, out of stock and backorder notifications by department. All three are enabled by default.
+
+Enabled alerts use the existing product and category rules to find the affected product's departments. Variations use their parent product. The alert goes to the unique valid email addresses of all matching departments. If there are no valid department addresses, the alert uses the WooCommerce stock recipient.
 
 #### Customer Email Reply-To Override
 
