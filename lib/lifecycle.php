@@ -34,6 +34,15 @@ class Lifecycle
             return;
         }
 
+        if (defined('RUNTHINGS_WC_ORDER_DEPARTMENTS_KEEP_DATA') && RUNTHINGS_WC_ORDER_DEPARTMENTS_KEEP_DATA === true) {
+            return;
+        }
+
+        $settings = get_option(Settings::OPTION_NAME, []);
+        if (!empty($settings['keep_data_on_uninstall'])) {
+            return;
+        }
+
         $department_ids = self::get_department_ids(0);
         if (is_wp_error($department_ids)) {
             return;

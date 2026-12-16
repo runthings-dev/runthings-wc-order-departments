@@ -94,6 +94,21 @@ class Settings
             $this->page_slug,
             'stock_email_section'
         );
+
+        add_settings_section(
+            'uninstall_section',
+            __('Uninstall', 'runthings-wc-order-departments'),
+            '__return_empty_string',
+            $this->page_slug
+        );
+
+        add_settings_field(
+            'keep_data_on_uninstall',
+            __('Plugin Data', 'runthings-wc-order-departments'),
+            [$this, 'render_keep_data_on_uninstall'],
+            $this->page_slug,
+            'uninstall_section'
+        );
     }
 
     /**
@@ -105,6 +120,7 @@ class Settings
             'enable_reply_to_override' => true,
             'multi_dept_mode' => 'use_all_emails',
             'stock_notifications' => [],
+            'keep_data_on_uninstall' => false,
         ];
     }
 
@@ -150,6 +166,8 @@ class Settings
             }
         }
 
+        $sanitized['keep_data_on_uninstall'] = !empty($input['keep_data_on_uninstall']);
+
         return $sanitized;
     }
 
@@ -173,6 +191,23 @@ class Settings
                 <?php esc_html_e('Selected alerts go to the email addresses of all departments that match the affected product. If none provide a valid address, the WooCommerce stock recipient is used.', 'runthings-wc-order-departments'); ?>
             </p>
         </fieldset>
+        <?php
+    }
+
+    public function render_keep_data_on_uninstall()
+    {
+        $settings = $this->get_settings();
+        ?>
+        <label>
+            <input type="checkbox"
+                   name="<?php echo esc_attr(self::OPTION_NAME); ?>[keep_data_on_uninstall]"
+                   value="1"
+                   <?php checked($settings['keep_data_on_uninstall']); ?> />
+            <?php esc_html_e('Keep plugin data when deleting the plugin', 'runthings-wc-order-departments'); ?>
+        </label>
+        <p class="description">
+            <?php esc_html_e('Retain settings, departments, and order assignments for a future reinstall.', 'runthings-wc-order-departments'); ?>
+        </p>
         <?php
     }
 
