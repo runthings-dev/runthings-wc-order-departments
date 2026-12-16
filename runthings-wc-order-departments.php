@@ -50,10 +50,11 @@ require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/email-interceptor.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/order-department-assigner.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/automatewoo-integration.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/settings.php';
+require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/lifecycle.php';
 
 class RunthingsWCOrderDepartments
 {
-    public $taxonomy = 'order_department';
+    public $taxonomy = Taxonomy::NAME;
 
     private $settings;
 
@@ -210,4 +211,5 @@ class RunthingsWCOrderDepartments
 }
 
 // Initialize
+register_activation_hook(__FILE__, [Lifecycle::class, 'activate']);
 new RunthingsWCOrderDepartments();

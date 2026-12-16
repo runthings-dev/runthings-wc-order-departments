@@ -11,9 +11,9 @@ if (!defined('WPINC')) {
  */
 class Settings
 {
-    private $option_group = 'runthings_wc_order_departments';
+    public const OPTION_NAME = 'runthings_wc_order_departments_settings';
 
-    private $option_name = 'runthings_wc_order_departments_settings';
+    private $option_group = 'runthings_wc_order_departments';
 
     private $page_slug = 'runthings-wc-order-departments-settings';
 
@@ -46,7 +46,7 @@ class Settings
         // Register the main settings option
         register_setting(
             $this->option_group,
-            $this->option_name,
+            self::OPTION_NAME,
             [
                 'type' => 'array',
                 'sanitize_callback' => [$this, 'sanitize_settings'],
@@ -104,11 +104,7 @@ class Settings
         return [
             'enable_reply_to_override' => true,
             'multi_dept_mode' => 'use_all_emails',
-            'stock_notifications' => [
-                'low_stock' => '1',
-                'no_stock' => '1',
-                'backorder' => '1',
-            ],
+            'stock_notifications' => [],
         ];
     }
 
@@ -126,7 +122,7 @@ class Settings
      */
     public function get_settings()
     {
-        $settings = get_option($this->option_name, []);
+        $settings = get_option(self::OPTION_NAME, []);
         return wp_parse_args($settings, $this->get_default_settings());
     }
 
@@ -166,7 +162,7 @@ class Settings
             <?php foreach ($this->get_stock_notification_labels() as $email_id => $label) { ?>
                 <label>
                     <input type="checkbox"
-                           name="<?php echo esc_attr($this->option_name . '[stock_notifications][' . $email_id . ']'); ?>"
+                           name="<?php echo esc_attr(self::OPTION_NAME . '[stock_notifications][' . $email_id . ']'); ?>"
                            value="1"
                            <?php checked(!empty($settings['stock_notifications'][$email_id])); ?> />
                     <?php echo esc_html($label); ?>
@@ -222,7 +218,7 @@ class Settings
         ?>
         <label>
             <input type="checkbox"
-                   name="<?php echo esc_attr($this->option_name); ?>[enable_reply_to_override]"
+                   name="<?php echo esc_attr(self::OPTION_NAME); ?>[enable_reply_to_override]"
                    value="1"
                    <?php checked($checked); ?> />
             <?php esc_html_e('Override reply-to with department email addresses', 'runthings-wc-order-departments'); ?>
@@ -247,7 +243,7 @@ class Settings
 
             <label>
                 <input type="radio"
-                       name="<?php echo esc_attr($this->option_name); ?>[multi_dept_mode]"
+                       name="<?php echo esc_attr(self::OPTION_NAME); ?>[multi_dept_mode]"
                        value="use_all_emails"
                        <?php checked($current_mode, 'use_all_emails'); ?> />
                 <?php esc_html_e('Use all department emails', 'runthings-wc-order-departments'); ?>
@@ -259,7 +255,7 @@ class Settings
 
             <label>
                 <input type="radio"
-                       name="<?php echo esc_attr($this->option_name); ?>[multi_dept_mode]"
+                       name="<?php echo esc_attr(self::OPTION_NAME); ?>[multi_dept_mode]"
                        value="fallback_to_wc"
                        <?php checked($current_mode, 'fallback_to_wc'); ?> />
                 <?php esc_html_e('Skip override - fall back to WooCommerce default', 'runthings-wc-order-departments'); ?>

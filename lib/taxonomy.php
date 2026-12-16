@@ -8,6 +8,8 @@ if (!defined('WPINC')) {
 
 class Taxonomy
 {
+    public const NAME = 'order_department';
+
     private $taxonomy;
 
     private $meta_prefix = 'runthings_wc_od_';
@@ -36,7 +38,12 @@ class Taxonomy
 
     public function register_taxonomy(): void
     {
-        register_taxonomy($this->taxonomy, 'shop_order', [
+        self::register($this->taxonomy);
+    }
+
+    public static function register($taxonomy): void
+    {
+        register_taxonomy($taxonomy, 'shop_order', [
             'label' => 'Department',
             'public' => false,
             'show_ui' => true,
