@@ -150,6 +150,10 @@ Customize which admin-facing email IDs have their recipients modified to use dep
 4. Assign products/categories to departments
 5. Set up email addresses for each department (optional)
 
+= Uninstalling =
+
+Deleting the plugin removes its settings, departments, department rules and email addresses, and department assignments on orders. WooCommerce orders are kept.
+
 == Configuration ==
 
 = Setting Up Departments =
@@ -169,7 +173,7 @@ New, cancelled and failed order notifications are routed to the email addresses 
 
 = Stock Email Routing =
 
-Under **Settings > Order Departments > Stock Email Routing**, choose whether to route low stock, out of stock and backorder notifications by department. All three are enabled by default.
+Under **Settings > Order Departments > Stock Email Routing**, choose whether to route low stock, out of stock and backorder notifications by department. A fresh activation enables all three. On upgrade, stock alerts keep their existing recipients until you enable department routing.
 
 Enabled alerts use the existing product and category rules to find the affected product's departments. Variations use their parent product. The alert goes to the unique valid email addresses of all matching departments. If there are no valid department addresses, the alert uses the WooCommerce stock recipient.
 
