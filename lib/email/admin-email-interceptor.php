@@ -2,30 +2,29 @@
 
 namespace RunthingsWCOrderDepartments\Email;
 
-use RunthingsWCOrderDepartments\Utils\DepartmentMatcher;
+use RunthingsWCOrderDepartments\Settings;
 
 if (!defined('WPINC')) {
     die;
 }
 
 /**
- * Handles admin email recipient modification based on order departments
+ * Routes admin order and stock emails to matching departments.
  */
 class AdminEmailInterceptor
 {
     private $department_matcher;
 
     /**
-     * List of admin-facing email IDs that should have recipients modified
+     * Admin email IDs that carry an order.
      */
     private $admin_email_ids = [
         'new_order',
         'cancelled_order',
         'failed_order',
-        'backorder'
     ];
 
-    public function __construct($department_matcher)
+    public function __construct($department_matcher, ?Settings $settings = null)
     {
         $this->department_matcher = $department_matcher;
 
@@ -35,6 +34,21 @@ class AdminEmailInterceptor
         // Hook into WooCommerce email recipient filters for admin notifications
         foreach ($this->admin_email_ids as $email_id) {
             add_filter("woocommerce_email_recipient_{$email_id}", [$this, 'modify_admin_email_recipient'], 10, 2);
+        }
+
+        if ($settings) {
+            $enabled_stock_notifications = $settings->get_settings()['stock_notifications'];
+            $stock_handlers = [
+                'low_stock' => 'modify_stock_email_recipient',
+                'no_stock' => 'modify_stock_email_recipient',
+                'backorder' => 'modify_backorder_email_recipient',
+            ];
+
+            foreach ($stock_handlers as $email_id => $handler) {
+                if (!empty($enabled_stock_notifications[$email_id])) {
+                    add_filter("woocommerce_email_recipient_{$email_id}", [$this, $handler], 10, 2);
+                }
+            }
         }
     }
     
@@ -62,5 +76,24 @@ class AdminEmailInterceptor
 
         // Otherwise return the original recipient
         return $recipient;
+    }
+
+    public function modify_stock_email_recipient($recipient, $product)
+    {
+        if (!$product instanceof \WC_Product) {
+            return $recipient;
+        }
+
+        $department_emails = $this->department_matcher->get_unique_product_department_emails($product);
+        if (empty($department_emails)) {
+            return $recipient;
+        }
+
+        return implode(', ', $department_emails);
+    }
+
+    public function modify_backorder_email_recipient($recipient, $args)
+    {
+        return $this->modify_stock_email_recipient($recipient, $args['product'] ?? null);
     }
 }

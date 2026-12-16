@@ -34,6 +34,6 @@ class EmailInterceptor
 
         // Initialize specialized interceptors
         $this->customer_interceptor = new CustomerEmailInterceptor($this->department_matcher, $this->settings);
-        $this->admin_interceptor = new AdminEmailInterceptor($this->department_matcher);
+        $this->admin_interceptor = new AdminEmailInterceptor($this->department_matcher, $this->settings);
     }
 }

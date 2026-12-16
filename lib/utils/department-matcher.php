@@ -7,8 +7,7 @@ if (!defined('WPINC')) {
 }
 
 /**
- * Utility class for determining which department(s) an order should be assigned to
- * based on the products and categories in the order.
+ * Matches products and orders to departments using product and category rules.
  */
 class DepartmentMatcher
 {
@@ -106,12 +105,10 @@ class DepartmentMatcher
             $product_data['product_ids'][] = $product_id;
             
             // Get product categories
-            $categories = get_the_terms($product_id, 'product_cat');
-            if (!empty($categories) && !is_wp_error($categories)) {
-                foreach ($categories as $category) {
-                    $product_data['category_ids'][] = $category->term_id;
-                }
-            }
+            $product_data['category_ids'] = array_merge(
+                $product_data['category_ids'],
+                $this->get_product_category_ids($product_id)
+            );
         }
         
         // Remove duplicates
@@ -119,6 +116,16 @@ class DepartmentMatcher
         $product_data['category_ids'] = array_unique($product_data['category_ids']);
         
         return $product_data;
+    }
+
+    private function get_product_category_ids($product_id)
+    {
+        $categories = get_the_terms($product_id, 'product_cat');
+        if (empty($categories) || is_wp_error($categories)) {
+            return [];
+        }
+
+        return wp_list_pluck($categories, 'term_id');
     }
 
     /**
@@ -157,17 +164,17 @@ class DepartmentMatcher
      */
     public function get_matching_departments($order)
     {
-        // Get departments with their data
         $departments = $this->get_all_departments();
         
         if (empty($departments)) {
             return [];
         }
         
-        // Get order product data
-        $product_data = $this->get_order_product_data($order);
-        
-        // Check departments for matches
+        return $this->match_product_data($departments, $this->get_order_product_data($order));
+    }
+
+    private function match_product_data($departments, $product_data)
+    {
         $matching_departments = [];
         
         foreach ($departments as $department) {
@@ -187,8 +194,28 @@ class DepartmentMatcher
      */
     public function get_unique_department_emails($order)
     {
-        $matching_departments = $this->get_matching_departments($order);
+        return $this->get_emails_for_departments($this->get_matching_departments($order));
+    }
 
+    public function get_unique_product_department_emails(\WC_Product $product)
+    {
+        $departments = $this->get_all_departments();
+        if (empty($departments)) {
+            return [];
+        }
+
+        // Department rules use the parent product for variations, as order items do.
+        $product_id = $product->get_parent_id() ?: $product->get_id();
+        $product_data = [
+            'product_ids' => [$product_id],
+            'category_ids' => $this->get_product_category_ids($product_id),
+        ];
+
+        return $this->get_emails_for_departments($this->match_product_data($departments, $product_data));
+    }
+
+    private function get_emails_for_departments($matching_departments)
+    {
         // Collect emails from all matching departments
         $destination_emails = [];
 

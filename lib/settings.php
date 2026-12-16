@@ -79,6 +79,21 @@ class Settings
             $this->page_slug,
             'email_reply_to_section'
         );
+
+        add_settings_section(
+            'stock_email_section',
+            __('Stock Email Routing', 'runthings-wc-order-departments'),
+            '__return_empty_string',
+            $this->page_slug
+        );
+
+        add_settings_field(
+            'stock_notifications',
+            __('Route by Product Department', 'runthings-wc-order-departments'),
+            [$this, 'render_stock_notifications'],
+            $this->page_slug,
+            'stock_email_section'
+        );
     }
 
     /**
@@ -89,6 +104,20 @@ class Settings
         return [
             'enable_reply_to_override' => true,
             'multi_dept_mode' => 'use_all_emails',
+            'stock_notifications' => [
+                'low_stock' => '1',
+                'no_stock' => '1',
+                'backorder' => '1',
+            ],
+        ];
+    }
+
+    private function get_stock_notification_labels()
+    {
+        return [
+            'low_stock' => __('Low stock', 'runthings-wc-order-departments'),
+            'no_stock' => __('Out of stock', 'runthings-wc-order-departments'),
+            'backorder' => __('Backorder', 'runthings-wc-order-departments'),
         ];
     }
 
@@ -113,11 +142,42 @@ class Settings
 
         // Multi-department mode
         $valid_modes = ['use_all_emails', 'fallback_to_wc'];
-        $sanitized['multi_dept_mode'] = in_array($input['multi_dept_mode'], $valid_modes, true)
-            ? $input['multi_dept_mode']
+        $multi_dept_mode = $input['multi_dept_mode'] ?? '';
+        $sanitized['multi_dept_mode'] = in_array($multi_dept_mode, $valid_modes, true)
+            ? $multi_dept_mode
             : 'use_all_emails';
 
+        $sanitized['stock_notifications'] = [];
+        foreach ($this->get_stock_notification_labels() as $email_id => $label) {
+            if (($input['stock_notifications'][$email_id] ?? '') === '1') {
+                $sanitized['stock_notifications'][$email_id] = '1';
+            }
+        }
+
         return $sanitized;
+    }
+
+    public function render_stock_notifications()
+    {
+        $settings = $this->get_settings();
+        ?>
+        <fieldset aria-describedby="runthings-wc-od-stock-notifications-description">
+            <legend class="screen-reader-text"><?php esc_html_e('Route by Product Department', 'runthings-wc-order-departments'); ?></legend>
+            <?php foreach ($this->get_stock_notification_labels() as $email_id => $label) { ?>
+                <label>
+                    <input type="checkbox"
+                           name="<?php echo esc_attr($this->option_name . '[stock_notifications][' . $email_id . ']'); ?>"
+                           value="1"
+                           <?php checked(!empty($settings['stock_notifications'][$email_id])); ?> />
+                    <?php echo esc_html($label); ?>
+                </label>
+                <br>
+            <?php } ?>
+            <p class="description" id="runthings-wc-od-stock-notifications-description">
+                <?php esc_html_e('Selected alerts go to the email addresses of all departments that match the affected product. If none provide a valid address, the WooCommerce stock recipient is used.', 'runthings-wc-order-departments'); ?>
+            </p>
+        </fieldset>
+        <?php
     }
 
     /**
