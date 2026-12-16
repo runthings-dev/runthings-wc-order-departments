@@ -195,6 +195,10 @@ add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids
 
 Deleting the plugin removes its settings, departments, department rules and email addresses, and department assignments on orders. WooCommerce orders are kept.
 
+To retain the data, enable **Keep plugin data when deleting the plugin** under **Settings > Order Departments > Uninstall** before deleting the plugin.
+
+Administrators can force data retention regardless of the checkbox by adding `define('RUNTHINGS_WC_ORDER_DEPARTMENTS_KEEP_DATA', true);` to `wp-config.php`.
+
 ## Configuration
 
 ### Setting Up Departments
