@@ -294,6 +294,13 @@ Existing orders will not be automatically assigned to departments. Only new orde
 
 ## Changelog
 
+### 1.2.0 - 17th December 2026
+
+- Route low-stock, out-of-stock and backorder notifications to department email addresses. Existing installations keep their current stock alert recipients until department routing is enabled. An upgrade notice links to the review page.
+- Choose which new, cancelled and failed order notifications use department routing in Settings > Order Departments.
+- Keep department data and plugin settings when deleting the plugin by enabling the uninstall retention option.
+- Open Order Departments settings directly from the plugin row on the Plugins screen.
+
 ### 1.1.3 - 30th November 2026
 
 - Update WordPress tested-up-to metadata to 7.2.
