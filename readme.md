@@ -160,6 +160,8 @@ add_filter('runthings_wc_order_departments_customer_email_ids', function($email_
 
 Customize which admin-facing email IDs have their recipients modified to use department emails.
 
+The Admin Order Email Routing checkboxes apply to the three built-in IDs after this filter runs. Custom IDs added by the filter continue to route to departments.
+
 ```php
 add_filter('runthings_wc_order_departments_admin_email_ids', function($email_ids) {
     // Add custom admin email ID
@@ -214,7 +216,7 @@ Administrators can force data retention regardless of the checkbox by adding `de
 
 #### Admin Email Routing
 
-New, cancelled and failed order notifications are routed to the email addresses of departments that match the order's products.
+Under **Settings > Order Departments > Admin Order Email Routing**, choose which new, cancelled and failed order notifications go to department addresses. All three are enabled by default. Unchecked notifications and notifications for orders without a department address use the recipients configured in WooCommerce email settings.
 
 #### Stock Email Routing
 
