@@ -70,6 +70,7 @@ class RunthingsWCOrderDepartments
 
         // Initialize settings first
         $this->settings = new Settings();
+        add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_settings_link']);
         new StockRoutingReview($this->settings);
 
         // Initialize other components, passing settings where needed
@@ -77,6 +78,22 @@ class RunthingsWCOrderDepartments
         new EmailInterceptor($this->taxonomy, $this->settings);
         new OrderDepartmentAssigner($this->taxonomy);
         new AutomateWooIntegration();
+    }
+
+    public function add_settings_link(array $links): array
+    {
+        if (!current_user_can('manage_options')) {
+            return $links;
+        }
+
+        $settings_link = sprintf(
+            '<a href="%s">%s</a>',
+            esc_url($this->settings->get_url()),
+            esc_html__('Settings', 'runthings-wc-order-departments')
+        );
+
+        array_unshift($links, $settings_link);
+        return $links;
     }
 
     public function declare_hpos_compatibility(): void
