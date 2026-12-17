@@ -50,6 +50,7 @@ require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/email-interceptor.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/order-department-assigner.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/automatewoo-integration.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/settings.php';
+require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/stock-routing-review.php';
 require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/lifecycle.php';
 
 class RunthingsWCOrderDepartments
@@ -69,6 +70,7 @@ class RunthingsWCOrderDepartments
 
         // Initialize settings first
         $this->settings = new Settings();
+        new StockRoutingReview($this->settings);
 
         // Initialize other components, passing settings where needed
         new Taxonomy($this->taxonomy);

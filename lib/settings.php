@@ -90,7 +90,7 @@ class Settings
         add_settings_field(
             'stock_notifications',
             __('Route by Product Department', 'runthings-wc-order-departments'),
-            [$this, 'render_stock_notifications'],
+            [$this, 'render_stock_notification_field'],
             $this->page_slug,
             'stock_email_section'
         );
@@ -119,12 +119,11 @@ class Settings
         return [
             'enable_reply_to_override' => true,
             'multi_dept_mode' => 'use_all_emails',
-            'stock_notifications' => [],
             'keep_data_on_uninstall' => false,
         ];
     }
 
-    private function get_stock_notification_labels()
+    public function get_stock_notification_labels()
     {
         return [
             'low_stock' => __('Low stock', 'runthings-wc-order-departments'),
@@ -140,6 +139,16 @@ class Settings
     {
         $settings = get_option(self::OPTION_NAME, []);
         return wp_parse_args($settings, $this->get_default_settings());
+    }
+
+    public function get_url()
+    {
+        return admin_url('options-general.php?page=' . $this->page_slug);
+    }
+
+    public function has_stock_routing_choice(): bool
+    {
+        return array_key_exists('stock_notifications', $this->get_settings());
     }
 
     /**
@@ -159,10 +168,12 @@ class Settings
             ? $multi_dept_mode
             : 'use_all_emails';
 
-        $sanitized['stock_notifications'] = [];
-        foreach ($this->get_stock_notification_labels() as $email_id => $label) {
-            if (($input['stock_notifications'][$email_id] ?? '') === '1') {
-                $sanitized['stock_notifications'][$email_id] = '1';
+        if (isset($input['stock_notifications'])) {
+            $sanitized['stock_notifications'] = $this->sanitize_stock_notifications($input['stock_notifications']);
+        } else {
+            $saved = $this->get_settings();
+            if (array_key_exists('stock_notifications', $saved)) {
+                $sanitized['stock_notifications'] = $saved['stock_notifications'];
             }
         }
 
@@ -171,12 +182,39 @@ class Settings
         return $sanitized;
     }
 
+    public function sanitize_stock_notifications($input): array
+    {
+        $notifications = [];
+        foreach ($this->get_stock_notification_labels() as $email_id => $label) {
+            if (($input[$email_id] ?? '') === '1') {
+                $notifications[$email_id] = '1';
+            }
+        }
+
+        return $notifications;
+    }
+
+    public function render_stock_notification_field()
+    {
+        if ($this->has_stock_routing_choice()) {
+            $this->render_stock_notifications();
+            return;
+        }
+
+        ?>
+        <a href="<?php echo esc_url(StockRoutingReview::get_url()); ?>">
+            <?php esc_html_e('Review stock alert settings', 'runthings-wc-order-departments'); ?>
+        </a>
+        <?php
+    }
+
     public function render_stock_notifications()
     {
         $settings = $this->get_settings();
         ?>
         <fieldset aria-describedby="runthings-wc-od-stock-notifications-description">
-            <legend class="screen-reader-text"><?php esc_html_e('Route by Product Department', 'runthings-wc-order-departments'); ?></legend>
+            <legend class="screen-reader-text"><?php esc_html_e('Stock alerts to send to departments', 'runthings-wc-order-departments'); ?></legend>
+            <input type="hidden" name="<?php echo esc_attr(self::OPTION_NAME); ?>[stock_notifications][_present]" value="1" />
             <?php foreach ($this->get_stock_notification_labels() as $email_id => $label) { ?>
                 <label>
                     <input type="checkbox"
@@ -188,7 +226,7 @@ class Settings
                 <br>
             <?php } ?>
             <p class="description" id="runthings-wc-od-stock-notifications-description">
-                <?php esc_html_e('Selected alerts go to the email addresses of all departments that match the affected product. If none provide a valid address, the WooCommerce stock recipient is used.', 'runthings-wc-order-departments'); ?>
+                <?php esc_html_e('Selected alerts go to the email addresses of departments that match the product. Alerts you leave unchecked, or alerts with no matching department address, go to the recipients in your WooCommerce inventory settings.', 'runthings-wc-order-departments'); ?>
             </p>
         </fieldset>
         <?php

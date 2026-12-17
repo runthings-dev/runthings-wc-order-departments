@@ -37,7 +37,7 @@ class AdminEmailInterceptor
         }
 
         if ($settings) {
-            $enabled_stock_notifications = $settings->get_settings()['stock_notifications'];
+            $enabled_stock_notifications = $settings->get_settings()['stock_notifications'] ?? [];
             $stock_handlers = [
                 'low_stock' => 'modify_stock_email_recipient',
                 'no_stock' => 'modify_stock_email_recipient',
