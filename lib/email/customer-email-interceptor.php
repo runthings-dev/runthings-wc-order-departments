@@ -2,6 +2,7 @@
 
 namespace RunthingsWCOrderDepartments\Email;
 
+use RunthingsWCOrderDepartments\Settings;
 use RunthingsWCOrderDepartments\Utils\DepartmentMatcher;
 
 if (!defined('WPINC')) {
@@ -13,13 +14,14 @@ if (!defined('WPINC')) {
  */
 class CustomerEmailInterceptor
 {
-    private $department_matcher;
-    private $settings;
+    private DepartmentMatcher $department_matcher;
+    private ?Settings $settings;
 
     /**
      * List of customer-facing email IDs that should have reply-to modified
+     * @var string[]
      */
-    private $customer_email_ids = [
+    private array $customer_email_ids = [
         'customer_completed_order',
         'customer_cancelled_order',
         'customer_failed_order',
@@ -32,7 +34,7 @@ class CustomerEmailInterceptor
         'customer_reset_password'
     ];
 
-    public function __construct($department_matcher, $settings = null)
+    public function __construct(DepartmentMatcher $department_matcher, ?Settings $settings = null)
     {
         $this->department_matcher = $department_matcher;
         $this->settings = $settings;
@@ -49,8 +51,8 @@ class CustomerEmailInterceptor
      *
      * @param string $headers Default email headers
      * @param string $email_id Email ID (e.g., 'customer_completed_order')
-     * @param object $object Order object or other email object
-     * @param \WC_Email $email Email instance
+     * @param mixed $object The email's order or other payload
+     * @param \WC_Email|null $email Email instance
      * @return string Modified email headers
      */
     public function modify_customer_email_headers($headers, $email_id, $object, $email = null)
@@ -104,7 +106,7 @@ class CustomerEmailInterceptor
      *
      * @return bool
      */
-    private function is_reply_to_override_enabled()
+    private function is_reply_to_override_enabled(): bool
     {
         // If no settings instance, assume enabled for backward compatibility
         if (!$this->settings) {
@@ -118,10 +120,10 @@ class CustomerEmailInterceptor
     /**
      * Determine which reply-to emails to use based on settings and email count
      *
-     * @param array $unique_emails Array of unique email addresses
+     * @param string[] $unique_emails Array of unique email addresses
      * @return string Email addresses for reply-to header (comma-separated) or empty string
      */
-    private function determine_reply_to_emails($unique_emails)
+    private function determine_reply_to_emails(array $unique_emails): string
     {
         // If only one unique email, always use it
         if (count($unique_emails) === 1) {

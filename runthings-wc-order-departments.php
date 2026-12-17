@@ -55,9 +55,9 @@ require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/lifecycle.php';
 
 class RunthingsWCOrderDepartments
 {
-    public $taxonomy = Taxonomy::NAME;
+    public string $taxonomy = Taxonomy::NAME;
 
-    private $settings;
+    private Settings $settings;
 
     public function __construct()
     {
@@ -109,7 +109,7 @@ class RunthingsWCOrderDepartments
         return \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
     }
 
-    public function add_admin_filter_dropdown($post_type): void
+    public function add_admin_filter_dropdown(string $post_type): void
     {
         if ($post_type !== 'shop_order') {
             return;
@@ -142,7 +142,7 @@ class RunthingsWCOrderDepartments
         ]);
     }
 
-    public function filter_hpos_orders_by_department($query_args)
+    public function filter_hpos_orders_by_department(array $query_args): array
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- This is for admin filtering, not form submission
         if (isset($_GET[$this->taxonomy]) && !empty($_GET[$this->taxonomy])) {

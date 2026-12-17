@@ -13,11 +13,11 @@ if (!defined('WPINC')) {
  */
 class OrderDepartmentAssigner
 {
-    private $taxonomy;
+    private string $taxonomy;
 
-    private $department_matcher;
+    private DepartmentMatcher $department_matcher;
 
-    public function __construct($taxonomy = 'order_department')
+    public function __construct(string $taxonomy = 'order_department')
     {
         $this->taxonomy = $taxonomy;
         $this->department_matcher = new DepartmentMatcher($taxonomy);
@@ -33,9 +33,9 @@ class OrderDepartmentAssigner
     /**
      * Assign department(s) to an order based on its products and categories
      *
-     * @param int|\WC_Order $order_id_or_object Order ID or WC_Order object
+     * @param int|string|\WC_Order $order_id_or_object Order ID or WC_Order object
      */
-    public function assign_department_to_order($order_id_or_object)
+    public function assign_department_to_order($order_id_or_object): void
     {
         // Get the order object
         if (is_numeric($order_id_or_object)) {
@@ -115,10 +115,10 @@ class OrderDepartmentAssigner
     /**
      * Reassign departments when order items are changed
      *
-     * @param int $order_id Order ID
+     * @param int|string $order_id Order ID
      * @param array $items Order items
      */
-    public function reassign_department_on_item_change($order_id, $items)
+    public function reassign_department_on_item_change($order_id, $items): void
     {
         // Re-run the department assignment logic
         $this->assign_department_to_order($order_id);
@@ -129,7 +129,7 @@ class OrderDepartmentAssigner
      *
      * @return DepartmentMatcher
      */
-    public function get_department_matcher()
+    public function get_department_matcher(): DepartmentMatcher
     {
         return $this->department_matcher;
     }

@@ -9,12 +9,13 @@ use AutomateWoo\Action;
  */
 class Clear_Order_Departments extends Action
 {
+    /** @var string[] */
     public $required_data_items = ['order'];
 
     /**
      * Setup the action details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->title = __('Clear Order Departments', 'runthings-wc-order-departments');
         $this->description = __('Remove all departments from the order.', 'runthings-wc-order-departments');
@@ -24,7 +25,7 @@ class Clear_Order_Departments extends Action
     /**
      * No fields needed for this action
      */
-    public function load_fields()
+    public function load_fields(): void
     {
         // No fields needed - this action clears all departments
     }
@@ -32,7 +33,7 @@ class Clear_Order_Departments extends Action
     /**
      * Run the action
      */
-    public function run()
+    public function run(): void
     {
         $order = $this->workflow->data_layer()->get_order();
         if (!$order instanceof \WC_Order) {

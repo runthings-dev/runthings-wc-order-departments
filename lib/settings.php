@@ -13,9 +13,9 @@ class Settings
 {
     public const OPTION_NAME = 'runthings_wc_order_departments_settings';
 
-    private $option_group = 'runthings_wc_order_departments';
+    private string $option_group = 'runthings_wc_order_departments';
 
-    private $page_slug = 'runthings-wc-order-departments-settings';
+    private string $page_slug = 'runthings-wc-order-departments-settings';
 
     public function __construct()
     {
@@ -27,7 +27,7 @@ class Settings
     /**
      * Add settings page to WordPress admin menu
      */
-    public function add_settings_page()
+    public function add_settings_page(): void
     {
         add_options_page(
             __('Order Departments Settings', 'runthings-wc-order-departments'),
@@ -41,7 +41,7 @@ class Settings
     /**
      * Register settings, sections, and fields
      */
-    public function register_settings()
+    public function register_settings(): void
     {
         // Register the main settings option
         register_setting(
@@ -114,7 +114,7 @@ class Settings
     /**
      * Get default settings
      */
-    private function get_default_settings()
+    private function get_default_settings(): array
     {
         return [
             'enable_reply_to_override' => true,
@@ -123,7 +123,8 @@ class Settings
         ];
     }
 
-    public function get_stock_notification_labels()
+    /** @return array<string, string> */
+    public function get_stock_notification_labels(): array
     {
         return [
             'low_stock' => __('Low stock', 'runthings-wc-order-departments'),
@@ -135,13 +136,13 @@ class Settings
     /**
      * Get current settings with defaults
      */
-    public function get_settings()
+    public function get_settings(): array
     {
         $settings = get_option(self::OPTION_NAME, []);
         return wp_parse_args($settings, $this->get_default_settings());
     }
 
-    public function get_url()
+    public function get_url(): string
     {
         return admin_url('options-general.php?page=' . $this->page_slug);
     }
@@ -153,8 +154,9 @@ class Settings
 
     /**
      * Sanitize settings before saving
+     * @param mixed $input
      */
-    public function sanitize_settings($input)
+    public function sanitize_settings($input): array
     {
         $sanitized = [];
 
@@ -182,6 +184,10 @@ class Settings
         return $sanitized;
     }
 
+    /**
+     * @param mixed $input
+     * @return array<string, string>
+     */
     public function sanitize_stock_notifications($input): array
     {
         $notifications = [];
@@ -194,7 +200,7 @@ class Settings
         return $notifications;
     }
 
-    public function render_stock_notification_field()
+    public function render_stock_notification_field(): void
     {
         if ($this->has_stock_routing_choice()) {
             $this->render_stock_notifications();
@@ -208,7 +214,7 @@ class Settings
         <?php
     }
 
-    public function render_stock_notifications()
+    public function render_stock_notifications(): void
     {
         $settings = $this->get_settings();
         ?>
@@ -232,7 +238,7 @@ class Settings
         <?php
     }
 
-    public function render_keep_data_on_uninstall()
+    public function render_keep_data_on_uninstall(): void
     {
         $settings = $this->get_settings();
         ?>
@@ -252,7 +258,7 @@ class Settings
     /**
      * Render the main settings page
      */
-    public function render_settings_page()
+    public function render_settings_page(): void
     {
         ?>
         <div class="wrap">
@@ -271,7 +277,7 @@ class Settings
     /**
      * Render the email reply-to section description
      */
-    public function render_email_reply_to_section()
+    public function render_email_reply_to_section(): void
     {
         $wc_settings_url = admin_url('admin.php?page=wc-settings&tab=email');
         echo '<p>' . sprintf(
@@ -284,7 +290,7 @@ class Settings
     /**
      * Render the enable checkbox
      */
-    public function render_enable_checkbox()
+    public function render_enable_checkbox(): void
     {
         $settings = $this->get_settings();
         $checked = $settings['enable_reply_to_override'];
@@ -305,7 +311,7 @@ class Settings
     /**
      * Render the multi-department mode radio buttons
      */
-    public function render_multi_dept_mode()
+    public function render_multi_dept_mode(): void
     {
         $settings = $this->get_settings();
         $current_mode = $settings['multi_dept_mode'];
@@ -353,7 +359,7 @@ class Settings
     /**
      * Enqueue admin scripts and styles
      */
-    public function enqueue_admin_scripts($hook)
+    public function enqueue_admin_scripts(string $hook): void
     {
         // Only load on our settings page
         if ($hook !== 'settings_page_' . $this->page_slug) {

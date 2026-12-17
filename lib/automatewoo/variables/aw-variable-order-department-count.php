@@ -18,7 +18,7 @@ class Order_Department_Count extends Variable
     /**
      * Load admin details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->description = __('Displays the number of departments assigned to the order. Useful for conditional logic.', 'runthings-wc-order-departments');
     }
@@ -30,7 +30,7 @@ class Order_Department_Count extends Variable
      * @param array     $parameters
      * @return string
      */
-    public function get_value($order, $parameters)
+    public function get_value($order, $parameters): string
     {
         // Parameters not used in this variable
         unset($parameters);

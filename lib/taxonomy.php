@@ -10,11 +10,11 @@ class Taxonomy
 {
     public const NAME = 'order_department';
 
-    private $taxonomy;
+    private string $taxonomy;
 
-    private $meta_prefix = 'runthings_wc_od_';
+    private string $meta_prefix = 'runthings_wc_od_';
 
-    public function __construct($taxonomy)
+    public function __construct(string $taxonomy)
     {
         $this->taxonomy = $taxonomy;
 
@@ -41,7 +41,7 @@ class Taxonomy
         self::register($this->taxonomy);
     }
 
-    public static function register($taxonomy): void
+    public static function register(string $taxonomy): void
     {
         register_taxonomy($taxonomy, 'shop_order', [
             'label' => 'Department',
@@ -164,7 +164,7 @@ class Taxonomy
     /**
      * Add custom fields to the "Edit Term" form
      */
-    public function edit_term_fields($term): void
+    public function edit_term_fields(\WP_Term $term): void
     {
         $term_id = $term->term_id;
         $emails = get_term_meta($term_id, $this->meta_prefix . 'department_emails', true);
@@ -242,6 +242,7 @@ class Taxonomy
     
     /**
      * Save custom fields from term forms
+     * @param int|string $term_id
      */
     public function save_term_fields($term_id): void
     {
@@ -313,7 +314,7 @@ class Taxonomy
     /**
      * Add custom columns to the taxonomy list table
      */
-    public function add_custom_columns($columns)
+    public function add_custom_columns(array $columns): array
     {
         // Only add columns for our taxonomy
         if (!$this->is_current_taxonomy_screen() && !$this->is_ajax_for_our_taxonomy()) {
@@ -336,8 +337,11 @@ class Taxonomy
 
     /**
      * Display content for custom columns
+     * @return string
+     * @param string $content
+     * @param int|string $term_id
      */
-    public function display_custom_column($content, $column_name, $term_id)
+    public function display_custom_column($content, string $column_name, $term_id)
     {
         // Only handle our taxonomy
         if (!$this->is_current_taxonomy_screen() && !$this->is_ajax_for_our_taxonomy()) {
@@ -360,8 +364,9 @@ class Taxonomy
 
     /**
      * Display emails column content
+     * @param int|string $term_id
      */
-    private function display_emails_column($term_id)
+    private function display_emails_column($term_id): string
     {
         $emails = get_term_meta($term_id, $this->meta_prefix . 'department_emails', true);
 
@@ -391,8 +396,9 @@ class Taxonomy
 
     /**
      * Display categories column content
+     * @param int|string $term_id
      */
-    private function display_categories_column($term_id)
+    private function display_categories_column($term_id): string
     {
         $category_ids = get_term_meta($term_id, $this->meta_prefix . 'department_categories', true);
 
@@ -433,8 +439,9 @@ class Taxonomy
 
     /**
      * Display products column content
+     * @param int|string $term_id
      */
-    private function display_products_column($term_id)
+    private function display_products_column($term_id): string
     {
         $product_ids = get_term_meta($term_id, $this->meta_prefix . 'selected_products', true);
 
@@ -469,7 +476,7 @@ class Taxonomy
     /**
      * Set default hidden columns for our taxonomy
      */
-    public function set_default_hidden_columns($hidden, $screen)
+    public function set_default_hidden_columns(array $hidden, \WP_Screen $screen): array
     {
         // Only apply to our taxonomy screen
         if ($screen && $screen->taxonomy === $this->taxonomy) {
@@ -486,7 +493,7 @@ class Taxonomy
     /**
      * Check if this is an AJAX request for our taxonomy
      */
-    private function is_ajax_for_our_taxonomy()
+    private function is_ajax_for_our_taxonomy(): bool
     {
         // Only check during AJAX requests
         if (!wp_doing_ajax()) {
@@ -501,7 +508,7 @@ class Taxonomy
     /**
      * Check if we're on the current taxonomy screen
      */
-    private function is_current_taxonomy_screen()
+    private function is_current_taxonomy_screen(): bool
     {
         $screen = get_current_screen();
         return $screen && $screen->taxonomy === $this->taxonomy;

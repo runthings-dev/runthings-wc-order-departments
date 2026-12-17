@@ -3,6 +3,7 @@
 namespace RunthingsWCOrderDepartments\Email;
 
 use RunthingsWCOrderDepartments\Settings;
+use RunthingsWCOrderDepartments\Utils\DepartmentMatcher;
 
 if (!defined('WPINC')) {
     die;
@@ -13,18 +14,19 @@ if (!defined('WPINC')) {
  */
 class AdminEmailInterceptor
 {
-    private $department_matcher;
+    private DepartmentMatcher $department_matcher;
 
     /**
      * Admin email IDs that carry an order.
+     * @var string[]
      */
-    private $admin_email_ids = [
+    private array $admin_email_ids = [
         'new_order',
         'cancelled_order',
         'failed_order',
     ];
 
-    public function __construct($department_matcher, ?Settings $settings = null)
+    public function __construct(DepartmentMatcher $department_matcher, ?Settings $settings = null)
     {
         $this->department_matcher = $department_matcher;
 
@@ -55,9 +57,9 @@ class AdminEmailInterceptor
     /**
      * Modify admin email recipients based on order department
      *
-     * @param string $recipient Default recipient email(s)
-     * @param \WC_Order $order Order object
-     * @return string Modified recipient email(s)
+     * @param string|string[]|false $recipient Default recipient email(s)
+     * @param mixed $order The email's order or other payload
+     * @return string|string[]|false Modified recipient email(s)
      */
     public function modify_admin_email_recipient($recipient, $order)
     {
@@ -78,6 +80,11 @@ class AdminEmailInterceptor
         return $recipient;
     }
 
+    /**
+     * @param string|string[]|false $recipient
+     * @param mixed $product
+     * @return string|string[]|false
+     */
     public function modify_stock_email_recipient($recipient, $product)
     {
         if (!$product instanceof \WC_Product) {
@@ -92,6 +99,11 @@ class AdminEmailInterceptor
         return implode(', ', $department_emails);
     }
 
+    /**
+     * @param string|string[]|false $recipient
+     * @param array{product?: \WC_Product, quantity?: int, order_id?: int} $args
+     * @return string|string[]|false
+     */
     public function modify_backorder_email_recipient($recipient, $args)
     {
         return $this->modify_stock_email_recipient($recipient, $args['product'] ?? null);

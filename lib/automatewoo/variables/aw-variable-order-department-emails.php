@@ -21,7 +21,7 @@ class Order_Department_Emails extends Variable
     /**
      * Load admin details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->description = __('Displays department email addresses with flexible access options. Use index for specific departments, "all" for all departments, or "count" for the number of departments.', 'runthings-wc-order-departments');
         
@@ -72,7 +72,7 @@ class Order_Department_Emails extends Variable
      * @param array     $parameters
      * @return string
      */
-    public function get_value($order, $parameters)
+    public function get_value($order, $parameters): string
     {
         if (!$order instanceof \WC_Order) {
             return '';

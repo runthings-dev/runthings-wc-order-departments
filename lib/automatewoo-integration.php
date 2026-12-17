@@ -16,7 +16,7 @@ class AutomateWooIntegration
     /**
      * Register custom actions for AutomateWoo
      */
-    public function register_department_actions($actions)
+    public function register_department_actions(array $actions): array
     {
         if (!class_exists('AutomateWoo\Action')) {
             return $actions;
@@ -38,7 +38,7 @@ class AutomateWooIntegration
     /**
      * Register custom triggers for AutomateWoo
      */
-    public function register_department_triggers($triggers)
+    public function register_department_triggers(array $triggers): array
     {
         if (!class_exists('AutomateWoo\Trigger')) {
             return $triggers;
@@ -58,7 +58,7 @@ class AutomateWooIntegration
     /**
      * Register custom rules for AutomateWoo
      */
-    public function register_department_rules($rules)
+    public function register_department_rules(array $rules): array
     {
         if (!class_exists('AutomateWoo\Rule')) {
             return $rules;
@@ -78,7 +78,7 @@ class AutomateWooIntegration
     /**
      * Register custom variables for AutomateWoo
      */
-    public function register_department_variables($variables)
+    public function register_department_variables(array $variables): array
     {
         if (!class_exists('AutomateWoo\Variable')) {
             return $variables;

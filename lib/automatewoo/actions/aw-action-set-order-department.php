@@ -10,12 +10,13 @@ use AutomateWoo\Fields;
  */
 class Set_Order_Department extends Action
 {
+    /** @var string[] */
     public $required_data_items = ['order'];
 
     /**
      * Setup the action details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->title = __('Set Order Department', 'runthings-wc-order-departments');
         $this->description = __('Set a department for the order (replaces all existing departments).', 'runthings-wc-order-departments');
@@ -25,7 +26,7 @@ class Set_Order_Department extends Action
     /**
      * Add the fields for the action
      */
-    public function load_fields()
+    public function load_fields(): void
     {
         $department_field = new Fields\Select();
         $department_field->set_name('department');
@@ -38,8 +39,9 @@ class Set_Order_Department extends Action
 
     /**
      * Get available department options from the taxonomy
+     * @return array<int, string>
      */
-    private function get_department_options()
+    private function get_department_options(): array
     {
         $options = [];
         $terms = get_terms([
@@ -59,7 +61,7 @@ class Set_Order_Department extends Action
     /**
      * Run the action
      */
-    public function run()
+    public function run(): void
     {
         $order = $this->workflow->data_layer()->get_order();
         if (!$order instanceof \WC_Order) {

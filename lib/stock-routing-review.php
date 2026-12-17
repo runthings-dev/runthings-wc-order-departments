@@ -13,7 +13,7 @@ class StockRoutingReview
     private const DISMISS_ACTION = 'runthings_wc_od_dismiss_stock_routing_notice';
     private const DISMISSED_META = 'runthings_wc_od_stock_routing_notice_dismissed';
 
-    private $settings;
+    private Settings $settings;
 
     public function __construct(Settings $settings)
     {
@@ -174,7 +174,7 @@ class StockRoutingReview
         exit;
     }
 
-    private function authorize_action($action): void
+    private function authorize_action(string $action): void
     {
         if (!current_user_can('manage_options')) {
             wp_die(esc_html__('You do not have permission to manage these settings.', 'runthings-wc-order-departments'), '', ['response' => 403]);

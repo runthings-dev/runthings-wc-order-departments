@@ -10,12 +10,13 @@ use AutomateWoo\Fields;
  */
 class Order_Department_Removed extends Trigger
 {
+    /** @var string[] */
     public $supplied_data_items = ['order', 'department'];
 
     /**
      * Setup the trigger details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->title = __('Order Department Removed', 'runthings-wc-order-departments');
         $this->description = __('Triggers when a department is removed from an order.', 'runthings-wc-order-departments');
@@ -25,7 +26,7 @@ class Order_Department_Removed extends Trigger
     /**
      * Add fields for the trigger
      */
-    public function load_fields()
+    public function load_fields(): void
     {
         $department_field = new Fields\Select();
         $department_field->set_name('department');
@@ -39,8 +40,9 @@ class Order_Department_Removed extends Trigger
 
     /**
      * Get available department options
+     * @return array<int, string>
      */
-    private function get_department_options()
+    private function get_department_options(): array
     {
         $options = ['' => __('Any department', 'runthings-wc-order-departments')];
         
@@ -60,8 +62,9 @@ class Order_Department_Removed extends Trigger
 
     /**
      * Validate the trigger
+     * @param \AutomateWoo\Workflow $workflow
      */
-    public function validate_workflow($workflow)
+    public function validate_workflow($workflow): bool
     {
         $order = $workflow->data_layer()->get_order();
 
@@ -85,15 +88,17 @@ class Order_Department_Removed extends Trigger
     /**
      * Register hooks for this trigger
      */
-    public function register_hooks()
+    public function register_hooks(): void
     {
         add_action('runthings_wc_order_department_removed', [$this, 'handle_department_removed'], 10, 2);
     }
 
     /**
      * Handle the department removed event
+     * @param int|string $order_id
+     * @param int|string $department_term_id
      */
-    public function handle_department_removed($order_id, $department_term_id)
+    public function handle_department_removed($order_id, $department_term_id): void
     {
         $order = wc_get_order($order_id);
         if (!$order) {

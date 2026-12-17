@@ -19,15 +19,15 @@ require_once RUNTHINGS_WC_ORDER_DEPARTMENTS_DIR . 'lib/email/admin-email-interce
  */
 class EmailInterceptor
 {
-    private $department_matcher;
+    private DepartmentMatcher $department_matcher;
 
-    private $settings;
+    private ?Settings $settings;
 
-    private $customer_interceptor;
+    private CustomerEmailInterceptor $customer_interceptor;
 
-    private $admin_interceptor;
+    private AdminEmailInterceptor $admin_interceptor;
 
-    public function __construct($taxonomy = 'order_department', $settings = null)
+    public function __construct(string $taxonomy = 'order_department', ?Settings $settings = null)
     {
         $this->department_matcher = new DepartmentMatcher($taxonomy);
         $this->settings = $settings;

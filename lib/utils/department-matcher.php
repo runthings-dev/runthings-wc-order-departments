@@ -11,11 +11,11 @@ if (!defined('WPINC')) {
  */
 class DepartmentMatcher
 {
-    private $taxonomy;
+    private string $taxonomy;
 
-    private $meta_prefix = 'runthings_wc_od_';
+    private string $meta_prefix = 'runthings_wc_od_';
 
-    public function __construct($taxonomy = 'order_department')
+    public function __construct(string $taxonomy = 'order_department')
     {
         $this->taxonomy = $taxonomy;
     }
@@ -23,9 +23,9 @@ class DepartmentMatcher
     /**
      * Get all departments with their metadata
      *
-     * @return array Departments with their metadata
+     * @return array<int, array{id: int, name: string, slug: string, emails: string[], categories: array, products: array}>
      */
-    public function get_all_departments()
+    public function get_all_departments(): array
     {
         $departments_data = [];
         
@@ -82,9 +82,9 @@ class DepartmentMatcher
      * Get product data from an order
      *
      * @param \WC_Order $order
-     * @return array Product data including IDs and categories
+     * @return array{product_ids: int[], category_ids: int[]}
      */
-    public function get_order_product_data($order)
+    public function get_order_product_data(\WC_Order $order): array
     {
         $product_data = [
             'product_ids' => [],
@@ -118,7 +118,8 @@ class DepartmentMatcher
         return $product_data;
     }
 
-    private function get_product_category_ids($product_id)
+    /** @return int[] */
+    private function get_product_category_ids(int $product_id): array
     {
         $categories = get_the_terms($product_id, 'product_cat');
         if (empty($categories) || is_wp_error($categories)) {
@@ -132,10 +133,10 @@ class DepartmentMatcher
      * Check if an order should be routed to a department
      *
      * @param array $department Department data
-     * @param array $product_data Order product data
+     * @param array{product_ids: int[], category_ids: int[]} $product_data
      * @return bool Whether the order should be routed to this department
      */
-    public function should_route_to_department($department, $product_data)
+    public function should_route_to_department(array $department, array $product_data): bool
     {
         // Check if any product in the order is directly assigned to the department
         if (!empty($department['products']) && !empty($product_data['product_ids'])) {
@@ -160,9 +161,9 @@ class DepartmentMatcher
      * Get all matching departments for an order
      *
      * @param \WC_Order $order Order object
-     * @return array Array of matching department data
+     * @return array<int, array{id: int, name: string, slug: string, emails: string[], categories: array, products: array}>
      */
-    public function get_matching_departments($order)
+    public function get_matching_departments(\WC_Order $order): array
     {
         $departments = $this->get_all_departments();
         
@@ -173,7 +174,7 @@ class DepartmentMatcher
         return $this->match_product_data($departments, $this->get_order_product_data($order));
     }
 
-    private function match_product_data($departments, $product_data)
+    private function match_product_data(array $departments, array $product_data): array
     {
         $matching_departments = [];
         
@@ -190,14 +191,15 @@ class DepartmentMatcher
      * Get unique department email addresses for an order
      *
      * @param \WC_Order $order Order object
-     * @return array Array of clean, unique email addresses
+     * @return string[] Clean, unique email addresses
      */
-    public function get_unique_department_emails($order)
+    public function get_unique_department_emails(\WC_Order $order): array
     {
         return $this->get_emails_for_departments($this->get_matching_departments($order));
     }
 
-    public function get_unique_product_department_emails(\WC_Product $product)
+    /** @return string[] */
+    public function get_unique_product_department_emails(\WC_Product $product): array
     {
         $departments = $this->get_all_departments();
         if (empty($departments)) {
@@ -214,7 +216,11 @@ class DepartmentMatcher
         return $this->get_emails_for_departments($this->match_product_data($departments, $product_data));
     }
 
-    private function get_emails_for_departments($matching_departments)
+    /**
+     * @param array<int, array{emails: string[]}> $matching_departments
+     * @return string[]
+     */
+    private function get_emails_for_departments(array $matching_departments): array
     {
         // Collect emails from all matching departments
         $destination_emails = [];
@@ -242,9 +248,9 @@ class DepartmentMatcher
      * Get department term IDs for an order
      *
      * @param \WC_Order $order Order object
-     * @return array Array of department term IDs
+     * @return int[] Department term IDs
      */
-    public function get_department_term_ids($order)
+    public function get_department_term_ids(\WC_Order $order): array
     {
         $matching_departments = $this->get_matching_departments($order);
         

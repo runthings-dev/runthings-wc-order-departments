@@ -8,7 +8,7 @@ if (!defined('WPINC')) {
 
 class Lifecycle
 {
-    public static function activate($network_wide): void
+    public static function activate(bool $network_wide): void
     {
         if ($network_wide || false !== get_option(Settings::OPTION_NAME)) {
             return;
@@ -55,7 +55,8 @@ class Lifecycle
         delete_option(Settings::OPTION_NAME);
     }
 
-    private static function get_department_ids($limit)
+    /** @return int[]|\WP_Error */
+    private static function get_department_ids(int $limit)
     {
         // The plugin's normal init callback may not have run during activation or deletion.
         if (!taxonomy_exists(Taxonomy::NAME)) {

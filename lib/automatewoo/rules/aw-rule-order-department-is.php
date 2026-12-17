@@ -10,14 +10,16 @@ use AutomateWoo\DataTypes\DataTypes;
  */
 class Order_Department_Is extends Rule
 {
+    /** @var string */
     public $data_item = DataTypes::ORDER;
 
+    /** @var string */
     public $type = 'select';
 
     /**
      * Setup the rule details
      */
-    public function init()
+    public function init(): void
     {
         $this->title = __('Order - Department Is', 'runthings-wc-order-departments');
         $this->compare_types = $this->get_is_or_not_compare_types();
@@ -26,7 +28,7 @@ class Order_Department_Is extends Rule
     /**
      * Load select choices for rule
      */
-    public function load_select_choices()
+    public function load_select_choices(): array
     {
         $options = [];
 
@@ -46,8 +48,11 @@ class Order_Department_Is extends Rule
 
     /**
      * Validate the rule
+     * @param mixed $order
+     * @param string $compare
+     * @param mixed $value
      */
-    public function validate($order, $compare, $value)
+    public function validate($order, $compare, $value): bool
     {
         if (!$order instanceof \WC_Order) {
             return false;

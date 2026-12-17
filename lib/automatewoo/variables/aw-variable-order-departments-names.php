@@ -18,7 +18,7 @@ class Order_Departments_Names extends Variable
     /**
      * Load admin details
      */
-    public function load_admin_details()
+    public function load_admin_details(): void
     {
         $this->description = __('Displays a list of all department names assigned to the order.', 'runthings-wc-order-departments');
 
@@ -51,7 +51,7 @@ class Order_Departments_Names extends Variable
      * @param array     $parameters
      * @return string
      */
-    public function get_value($order, $parameters)
+    public function get_value($order, $parameters): string
     {
         if (!$order instanceof \WC_Order) {
             return '';

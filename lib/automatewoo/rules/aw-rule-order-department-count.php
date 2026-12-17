@@ -10,14 +10,16 @@ use AutomateWoo\DataTypes\DataTypes;
  */
 class Order_Department_Count extends Rule
 {
+    /** @var string */
     public $data_item = DataTypes::ORDER;
 
+    /** @var string */
     public $type = 'number';
 
     /**
      * Setup the rule details
      */
-    public function init()
+    public function init(): void
     {
         $this->title = __('Order - Department Count', 'runthings-wc-order-departments');
         $this->compare_types = $this->get_integer_compare_types();
@@ -25,8 +27,11 @@ class Order_Department_Count extends Rule
 
     /**
      * Validate the rule
+     * @param mixed $order
+     * @param string $compare
+     * @param mixed $value
      */
-    public function validate($order, $compare, $value)
+    public function validate($order, $compare, $value): bool
     {
         if (!$order instanceof \WC_Order) {
             return false;
