@@ -13,6 +13,12 @@ class Settings
 {
     public const OPTION_NAME = 'runthings_wc_order_departments_settings';
 
+    public const DEFAULT_ADMIN_ORDER_NOTIFICATIONS = [
+        'new_order' => '1',
+        'cancelled_order' => '1',
+        'failed_order' => '1',
+    ];
+
     private string $option_group = 'runthings_wc_order_departments';
 
     private string $page_slug = 'runthings-wc-order-departments-settings';
@@ -52,6 +58,21 @@ class Settings
                 'sanitize_callback' => [$this, 'sanitize_settings'],
                 'default' => $this->get_default_settings(),
             ]
+        );
+
+        add_settings_section(
+            'admin_order_email_section',
+            __('Admin Order Email Routing', 'runthings-wc-order-departments'),
+            '__return_empty_string',
+            $this->page_slug
+        );
+
+        add_settings_field(
+            'admin_order_notifications',
+            __('Route admin order emails to departments', 'runthings-wc-order-departments'),
+            [$this, 'render_admin_order_notifications'],
+            $this->page_slug,
+            'admin_order_email_section'
         );
 
         // Add main settings section
@@ -117,6 +138,7 @@ class Settings
     private function get_default_settings(): array
     {
         return [
+            'admin_order_notifications' => self::DEFAULT_ADMIN_ORDER_NOTIFICATIONS,
             'enable_reply_to_override' => true,
             'multi_dept_mode' => 'use_all_emails',
             'keep_data_on_uninstall' => false,
@@ -159,6 +181,16 @@ class Settings
     public function sanitize_settings($input): array
     {
         $sanitized = [];
+        $saved = $this->get_settings();
+
+        $admin_order_notifications = $input['admin_order_notifications'] ?? null;
+        $sanitized['admin_order_notifications'] = $saved['admin_order_notifications'];
+        if (is_array($admin_order_notifications)) {
+            $sanitized['admin_order_notifications'] = $this->sanitize_notification_choices(
+                $admin_order_notifications,
+                array_keys(self::DEFAULT_ADMIN_ORDER_NOTIFICATIONS)
+            );
+        }
 
         // Enable checkbox
         $sanitized['enable_reply_to_override'] = !empty($input['enable_reply_to_override']);
@@ -173,7 +205,6 @@ class Settings
         if (isset($input['stock_notifications'])) {
             $sanitized['stock_notifications'] = $this->sanitize_stock_notifications($input['stock_notifications']);
         } else {
-            $saved = $this->get_settings();
             if (array_key_exists('stock_notifications', $saved)) {
                 $sanitized['stock_notifications'] = $saved['stock_notifications'];
             }
@@ -190,14 +221,53 @@ class Settings
      */
     public function sanitize_stock_notifications($input): array
     {
+        return $this->sanitize_notification_choices($input, array_keys($this->get_stock_notification_labels()));
+    }
+
+    /**
+     * @param mixed $input
+     * @param string[] $email_ids
+     * @return array<string, string>
+     */
+    private function sanitize_notification_choices($input, array $email_ids): array
+    {
         $notifications = [];
-        foreach ($this->get_stock_notification_labels() as $email_id => $label) {
+        foreach ($email_ids as $email_id) {
             if (($input[$email_id] ?? '') === '1') {
                 $notifications[$email_id] = '1';
             }
         }
 
         return $notifications;
+    }
+
+    public function render_admin_order_notifications(): void
+    {
+        $enabled = $this->get_settings()['admin_order_notifications'];
+        $labels = [
+            'new_order' => __('New order', 'runthings-wc-order-departments'),
+            'cancelled_order' => __('Cancelled order', 'runthings-wc-order-departments'),
+            'failed_order' => __('Failed order', 'runthings-wc-order-departments'),
+        ];
+        ?>
+        <fieldset aria-describedby="runthings-wc-od-admin-order-notifications-description">
+            <legend class="screen-reader-text"><?php esc_html_e('Route admin order emails to departments', 'runthings-wc-order-departments'); ?></legend>
+            <input type="hidden" name="<?php echo esc_attr(self::OPTION_NAME); ?>[admin_order_notifications][_present]" value="1" />
+            <?php foreach ($labels as $email_id => $label) { ?>
+                <label>
+                    <input type="checkbox"
+                           name="<?php echo esc_attr(self::OPTION_NAME . '[admin_order_notifications][' . $email_id . ']'); ?>"
+                           value="1"
+                           <?php checked(!empty($enabled[$email_id])); ?> />
+                    <?php echo esc_html($label); ?>
+                </label>
+                <br>
+            <?php } ?>
+            <p class="description" id="runthings-wc-od-admin-order-notifications-description">
+                <?php esc_html_e('Selected emails go to the order’s department addresses. Unchecked emails and emails for orders without a department address use the recipients in WooCommerce email settings.', 'runthings-wc-order-departments'); ?>
+            </p>
+        </fieldset>
+        <?php
     }
 
     public function render_stock_notification_field(): void

@@ -16,30 +16,26 @@ class AdminEmailInterceptor
 {
     private DepartmentMatcher $department_matcher;
 
-    /**
-     * Admin email IDs that carry an order.
-     * @var string[]
-     */
-    private array $admin_email_ids = [
-        'new_order',
-        'cancelled_order',
-        'failed_order',
-    ];
-
     public function __construct(DepartmentMatcher $department_matcher, ?Settings $settings = null)
     {
         $this->department_matcher = $department_matcher;
 
-        // Apply filters to allow customization of email ID arrays
-        $this->admin_email_ids = apply_filters('runthings_wc_order_departments_admin_email_ids', $this->admin_email_ids);
+        $defaults = Settings::DEFAULT_ADMIN_ORDER_NOTIFICATIONS;
+        $saved_settings = $settings ? $settings->get_settings() : [];
+        $enabled_order_notifications = $saved_settings['admin_order_notifications'] ?? $defaults;
+        $admin_email_ids = apply_filters('runthings_wc_order_departments_admin_email_ids', array_keys($defaults));
 
         // Hook into WooCommerce email recipient filters for admin notifications
-        foreach ($this->admin_email_ids as $email_id) {
+        foreach ($admin_email_ids as $email_id) {
+            if (isset($defaults[$email_id]) && empty($enabled_order_notifications[$email_id])) {
+                continue;
+            }
+
             add_filter("woocommerce_email_recipient_{$email_id}", [$this, 'modify_admin_email_recipient'], 10, 2);
         }
 
         if ($settings) {
-            $enabled_stock_notifications = $settings->get_settings()['stock_notifications'] ?? [];
+            $enabled_stock_notifications = $saved_settings['stock_notifications'] ?? [];
             $stock_handlers = [
                 'low_stock' => 'modify_stock_email_recipient',
                 'no_stock' => 'modify_stock_email_recipient',
