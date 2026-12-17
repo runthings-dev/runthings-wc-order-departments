@@ -2,160 +2,160 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Order Departments for WooCommerce 1.1.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/runthings-wc-order-departments\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:18:57+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-17T11:34:25+00:00\n"
+"Project-Id-Version: Order Departments for WooCommerce 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/runthings-wc-order-departments\n"
 "X-Domain: runthings-wc-order-departments\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: runthings-wc-order-departments.php
+#: runthings-wc-order-departments.php:4
 msgid "Order Departments for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: runthings-wc-order-departments.php
+#: runthings-wc-order-departments.php:5
 msgid "https://runthings.dev/wordpress-plugins/runthings-wc-order-departments/"
 msgstr ""
 
 #. Description of the plugin
-#: runthings-wc-order-departments.php
+#: runthings-wc-order-departments.php:6
 msgid "Split WooCommerce orders by departments, with AutomateWoo support"
 msgstr ""
 
 #. Author of the plugin
-#: runthings-wc-order-departments.php
+#: runthings-wc-order-departments.php:8
 msgid "runthingsdev"
 msgstr ""
 
 #. Author URI of the plugin
-#: runthings-wc-order-departments.php
+#: runthings-wc-order-departments.php:9
 msgid "https://runthings.dev/"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-add-order-department.php:20
+#: lib/automatewoo/actions/aw-action-add-order-department.php:21
 msgid "Add Order Department"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-add-order-department.php:21
+#: lib/automatewoo/actions/aw-action-add-order-department.php:22
 msgid "Add a department to the order (keeps existing departments)."
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-add-order-department.php:22
-#: lib/automatewoo/actions/aw-action-clear-order-departments.php:21
-#: lib/automatewoo/actions/aw-action-remove-order-department.php:22
-#: lib/automatewoo/actions/aw-action-set-order-department.php:22
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:22
-#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:21
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:22
+#: lib/automatewoo/actions/aw-action-add-order-department.php:23
+#: lib/automatewoo/actions/aw-action-clear-order-departments.php:22
+#: lib/automatewoo/actions/aw-action-remove-order-department.php:23
+#: lib/automatewoo/actions/aw-action-set-order-department.php:23
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:23
+#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:22
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:23
 msgid "Order"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-add-order-department.php:32
-#: lib/automatewoo/actions/aw-action-remove-order-department.php:32
-#: lib/automatewoo/actions/aw-action-set-order-department.php:32
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:32
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:32
+#: lib/automatewoo/actions/aw-action-add-order-department.php:33
+#: lib/automatewoo/actions/aw-action-remove-order-department.php:33
+#: lib/automatewoo/actions/aw-action-set-order-department.php:33
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:33
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:33
 msgid "Department"
 msgstr ""
 
 #. translators: %1$s: Workflow ID, %2$s: Department name
-#: lib/automatewoo/actions/aw-action-add-order-department.php:89
+#: lib/automatewoo/actions/aw-action-add-order-department.php:91
 #, php-format
 msgid "[AutomateWoo] Workflow #%1$s added department: %2$s"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-clear-order-departments.php:19
+#: lib/automatewoo/actions/aw-action-clear-order-departments.php:20
 msgid "Clear Order Departments"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-clear-order-departments.php:20
+#: lib/automatewoo/actions/aw-action-clear-order-departments.php:21
 msgid "Remove all departments from the order."
 msgstr ""
 
 #. translators: %s: Workflow ID
-#: lib/automatewoo/actions/aw-action-clear-order-departments.php:50
+#: lib/automatewoo/actions/aw-action-clear-order-departments.php:51
 #, php-format
 msgid "[AutomateWoo] Workflow #%s cleared all departments"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-remove-order-department.php:20
+#: lib/automatewoo/actions/aw-action-remove-order-department.php:21
 msgid "Remove Order Department"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-remove-order-department.php:21
+#: lib/automatewoo/actions/aw-action-remove-order-department.php:22
 msgid "Remove a department from the order."
 msgstr ""
 
 #. translators: %1$s: Workflow ID, %2$s: Department name
-#: lib/automatewoo/actions/aw-action-remove-order-department.php:89
+#: lib/automatewoo/actions/aw-action-remove-order-department.php:91
 #, php-format
 msgid "[AutomateWoo] Workflow #%1$s removed department: %2$s"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-set-order-department.php:20
+#: lib/automatewoo/actions/aw-action-set-order-department.php:21
 msgid "Set Order Department"
 msgstr ""
 
-#: lib/automatewoo/actions/aw-action-set-order-department.php:21
+#: lib/automatewoo/actions/aw-action-set-order-department.php:22
 msgid "Set a department for the order (replaces all existing departments)."
 msgstr ""
 
 #. translators: %1$s: Workflow ID, %2$s: Department name
-#: lib/automatewoo/actions/aw-action-set-order-department.php:89
+#: lib/automatewoo/actions/aw-action-set-order-department.php:91
 #, php-format
 msgid "[AutomateWoo] Workflow #%1$s set department to: %2$s"
 msgstr ""
 
-#: lib/automatewoo/rules/aw-rule-order-department-count.php:22
+#: lib/automatewoo/rules/aw-rule-order-department-count.php:24
 msgid "Order - Department Count"
 msgstr ""
 
-#: lib/automatewoo/rules/aw-rule-order-department-is.php:22
+#: lib/automatewoo/rules/aw-rule-order-department-is.php:24
 msgid "Order - Department Is"
 msgstr ""
 
-#: lib/automatewoo/rules/aw-rule-order-has-department.php:22
+#: lib/automatewoo/rules/aw-rule-order-has-department.php:24
 msgid "Order - Has Department"
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:20
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:21
 msgid "Order Department Added"
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:21
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:22
 msgid "Triggers when a department is added to an order."
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:33
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:33
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:34
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:34
 msgid "Leave blank to trigger for any department."
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:45
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:45
+#: lib/automatewoo/triggers/aw-trigger-order-department-added.php:47
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:47
 msgid "Any department"
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:19
+#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:20
 msgid "Order Department Changed"
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:20
+#: lib/automatewoo/triggers/aw-trigger-order-department-changed.php:21
 msgid "Triggers when order departments are modified in any way."
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:20
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:21
 msgid "Order Department Removed"
 msgstr ""
 
-#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:21
+#: lib/automatewoo/triggers/aw-trigger-order-department-removed.php:22
 msgid "Triggers when a department is removed from an order."
 msgstr ""
 
@@ -240,132 +240,284 @@ msgstr ""
 msgid "The separator to use between department names. Default is \", \" (comma space)."
 msgstr ""
 
-#: lib/settings.php:33
+#: lib/settings.php:39
 msgid "Order Departments Settings"
 msgstr ""
 
-#: lib/settings.php:34
+#: lib/settings.php:40
+#: lib/stock-routing-review.php:85
 msgid "Order Departments"
 msgstr ""
 
-#: lib/settings.php:60
+#: lib/settings.php:65
+msgid "Admin Order Email Routing"
+msgstr ""
+
+#: lib/settings.php:72
+#: lib/settings.php:254
+msgid "Route admin order emails to departments"
+msgstr ""
+
+#: lib/settings.php:81
 msgid "Customer Email Reply-To Settings"
 msgstr ""
 
-#: lib/settings.php:68
+#: lib/settings.php:89
 msgid "Override Reply-To with Department Emails"
 msgstr ""
 
-#: lib/settings.php:77
+#: lib/settings.php:98
 msgid "For Multi-Department Orders"
 msgstr ""
 
+#: lib/settings.php:106
+msgid "Stock Email Routing"
+msgstr ""
+
+#: lib/settings.php:113
+msgid "Route by Product Department"
+msgstr ""
+
+#: lib/settings.php:121
+msgid "Uninstall"
+msgstr ""
+
+#: lib/settings.php:128
+msgid "Plugin Data"
+msgstr ""
+
+#: lib/settings.php:152
+msgid "Low stock"
+msgstr ""
+
+#: lib/settings.php:153
+msgid "Out of stock"
+msgstr ""
+
+#: lib/settings.php:154
+msgid "Backorder"
+msgstr ""
+
+#: lib/settings.php:248
+msgid "New order"
+msgstr ""
+
+#: lib/settings.php:249
+msgid "Cancelled order"
+msgstr ""
+
+#: lib/settings.php:250
+msgid "Failed order"
+msgstr ""
+
+#: lib/settings.php:267
+msgid "Selected emails go to the order’s department addresses. Unchecked emails and emails for orders without a department address use the recipients in WooCommerce email settings."
+msgstr ""
+
+#: lib/settings.php:282
+msgid "Review stock alert settings"
+msgstr ""
+
+#: lib/settings.php:292
+#: lib/stock-routing-review.php:124
+msgid "Stock alerts to send to departments"
+msgstr ""
+
+#: lib/settings.php:305
+msgid "Selected alerts go to the email addresses of departments that match the product. Alerts you leave unchecked, or alerts with no matching department address, go to the recipients in your WooCommerce inventory settings."
+msgstr ""
+
+#: lib/settings.php:320
+msgid "Keep plugin data when deleting the plugin"
+msgstr ""
+
+#: lib/settings.php:323
+msgid "Retain settings, departments, and order assignments for a future reinstall."
+msgstr ""
+
 #. translators: %s: Link to WooCommerce email settings
-#: lib/settings.php:150
+#: lib/settings.php:355
 #, php-format
 msgid "Configure how customer email replies are routed based on order departments. When disabled, emails use the %s."
 msgstr ""
 
-#: lib/settings.php:151
-#: lib/settings.php:212
+#: lib/settings.php:356
+#: lib/settings.php:417
 msgid "WooCommerce email settings"
 msgstr ""
 
-#: lib/settings.php:168
+#: lib/settings.php:373
 msgid "Override reply-to with department email addresses"
 msgstr ""
 
-#: lib/settings.php:171
+#: lib/settings.php:376
 msgid "When enabled, customer emails will use department email addresses in the reply-to field instead of the default WooCommerce setting."
 msgstr ""
 
-#: lib/settings.php:186
+#: lib/settings.php:391
 msgid "Multi-Department Mode"
 msgstr ""
 
-#: lib/settings.php:193
+#: lib/settings.php:398
 msgid "Use all department emails"
 msgstr ""
 
-#: lib/settings.php:196
+#: lib/settings.php:401
 msgid "Add all unique department email addresses to the reply-to field. All departments will receive customer replies and need to coordinate who responds."
 msgstr ""
 
-#: lib/settings.php:205
+#: lib/settings.php:410
 msgid "Skip override - fall back to WooCommerce default"
 msgstr ""
 
 #. translators: %s: Link to WooCommerce email settings
-#: lib/settings.php:211
+#: lib/settings.php:416
 #, php-format
 msgid "Use the default reply-to address from %s instead of department emails when multiple unique email addresses are involved."
 msgstr ""
 
-#: lib/settings.php:218
+#: lib/settings.php:423
 msgid "Note:"
 msgstr ""
 
-#: lib/settings.php:219
+#: lib/settings.php:424
 msgid "Multi-department is determined by the number of unique email addresses, not the number of departments. If multiple departments share the same email address, they are treated as a single department."
 msgstr ""
 
-#: lib/taxonomy.php:95
+#: lib/stock-routing-review.php:40
+#: lib/stock-routing-review.php:41
+msgid "Review Stock Level Alerts"
+msgstr ""
+
+#: lib/stock-routing-review.php:62
+msgid "Who should get stock level alerts?"
+msgstr ""
+
+#: lib/stock-routing-review.php:63
+msgid "Order Departments can now send stock alerts directly to the departments responsible for each product. Your existing site-wide WooCommerce settings remain in effect unless you choose to switch."
+msgstr ""
+
+#: lib/stock-routing-review.php:65
+msgid "Review my options"
+msgstr ""
+
+#: lib/stock-routing-review.php:71
+msgid "Dismiss this stock alert notice."
+msgstr ""
+
+#: lib/stock-routing-review.php:87
+msgid "New in this update: stock level alerts by department"
+msgstr ""
+
+#: lib/stock-routing-review.php:88
+msgid "You can now send low stock, out of stock and backorder alerts directly to the teams that manage each product."
+msgstr ""
+
+#: lib/stock-routing-review.php:90
+msgid "WooCommerce currently sends alerts for all products to the addresses listed below:"
+msgstr ""
+
+#: lib/stock-routing-review.php:97
+msgid "WooCommerce has no stock alert recipients listed in its inventory settings."
+msgstr ""
+
+#: lib/stock-routing-review.php:106
+msgid "Keep your current setup"
+msgstr ""
+
+#: lib/stock-routing-review.php:107
+msgid "If one team handles stock across the store, you can keep sending all alerts to the same place."
+msgstr ""
+
+#: lib/stock-routing-review.php:109
+msgid "Keep my current stock alert settings"
+msgstr ""
+
+#: lib/stock-routing-review.php:116
+msgid "Send stock alerts to departments"
+msgstr ""
+
+#: lib/stock-routing-review.php:117
+msgid "Each department will receive alerts for the products it manages."
+msgstr ""
+
+#: lib/stock-routing-review.php:120
+msgid "Select at least one alert to send to departments."
+msgstr ""
+
+#: lib/stock-routing-review.php:135
+msgid "Send selected alerts to departments"
+msgstr ""
+
+#: lib/stock-routing-review.php:138
+msgid "You can change your choice later in Settings → Order Departments."
+msgstr ""
+
+#: lib/stock-routing-review.php:180
+msgid "You do not have permission to manage these settings."
+msgstr ""
+
+#: lib/taxonomy.php:102
 msgid "Select..."
 msgstr ""
 
-#: lib/taxonomy.php:107
-#: lib/taxonomy.php:177
-#: lib/taxonomy.php:320
+#: lib/taxonomy.php:114
+#: lib/taxonomy.php:184
+#: lib/taxonomy.php:328
 msgid "Email Addresses"
 msgstr ""
 
-#: lib/taxonomy.php:109
-#: lib/taxonomy.php:181
+#: lib/taxonomy.php:116
+#: lib/taxonomy.php:188
 msgid "Separate multiple emails with a semicolon (;)"
 msgstr ""
 
-#: lib/taxonomy.php:113
-#: lib/taxonomy.php:186
+#: lib/taxonomy.php:120
+#: lib/taxonomy.php:193
 msgid "Department Categories"
 msgstr ""
 
-#: lib/taxonomy.php:130
-#: lib/taxonomy.php:206
+#: lib/taxonomy.php:137
+#: lib/taxonomy.php:213
 msgid "Select product categories associated with this department. Note: Only the specifically selected categories will be matched - subcategories are not automatically included."
 msgstr ""
 
-#: lib/taxonomy.php:134
-#: lib/taxonomy.php:211
+#: lib/taxonomy.php:141
+#: lib/taxonomy.php:218
 msgid "Department Products"
 msgstr ""
 
-#: lib/taxonomy.php:150
-#: lib/taxonomy.php:230
+#: lib/taxonomy.php:157
+#: lib/taxonomy.php:237
 msgid "Select specific products associated with this department. Use this for products not covered by the selected categories above."
 msgstr ""
 
-#: lib/taxonomy.php:321
+#: lib/taxonomy.php:329
 msgid "Categories"
 msgstr ""
 
-#: lib/taxonomy.php:322
+#: lib/taxonomy.php:330
 msgid "Products"
 msgstr ""
 
-#: lib/taxonomy.php:446
+#: lib/taxonomy.php:460
 msgid "Unknown Product"
 msgstr ""
 
 #. translators: %s: Product name
-#: lib/taxonomy.php:456
+#: lib/taxonomy.php:470
 #, php-format
 msgid "First product: %s"
 msgstr ""
 
 #. translators: %d: Number of products
-#: lib/taxonomy.php:458
+#: lib/taxonomy.php:472
 #, php-format
 msgid "%d product"
 msgid_plural "%d products"
 msgstr[0] ""
 msgstr[1] ""
+
+#: runthings-wc-order-departments.php:91
+msgid "Settings"
+msgstr ""
